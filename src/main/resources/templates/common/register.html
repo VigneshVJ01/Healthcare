@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f766e" />
+</head>
+<body class="page-auth-register">
+  <header>
+    <div class="container">
+      <div class="brand"><h1>Healthcare Management</h1></div>
+      <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/login}">Login</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <section class="card" style="max-width:640px; margin:0 auto;">
+        <h2>Patient Registration</h2>
+        <p class="muted">Create your account to book and manage appointments.</p>
+        <div class="space"></div>
+        <form th:action="@{/register}" method="post">
+          <label for="name">Name
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+          </label>
+          <div class="grid grid-2">
+            <label for="age">Age
+              <input type="number" id="age" name="age" min="0" />
+            </label>
+            <label for="contact">Contact
+              <input type="text" id="contact" name="contact" placeholder="Phone number" />
+            </label>
+          </div>
+          <label for="email">Email
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label for="password">Password
+            <input type="password" id="password" name="password" placeholder="Create a strong password" required />
+          </label>
+          <div class="row">
+            <button type="submit" class="btn">Register</button>
+            <a class="btn btn-secondary" th:href="@{/login}">Back to Login</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

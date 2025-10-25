@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body class="page-auth-login">
+  <header>
+    <div class="container">
+      <div class="brand"><h1>Healthcare Management</h1></div>
+      <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/register}">Register</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <section class="card" style="max-width:560px; margin:0 auto;">
+        <h2>Login</h2>
+        <p class="muted">Sign in with your email and password.</p>
+        <div class="space"></div>
+        <form th:action="@{/login}" method="post">
+          <label for="username">Email
+            <input type="text" id="username" name="username" placeholder="you@example.com" required />
+          </label>
+          <label for="password">Password
+            <input type="password" id="password" name="password" placeholder="Your password" required />
+          </label>
+          <div class="row">
+            <button type="submit" class="btn">Login</button>
+            <a class="btn btn-secondary" th:href="@{/register}">Register as Patient</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

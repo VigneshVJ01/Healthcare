@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient Details</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Patient Details</h1>
+      <nav>
+        <a th:href="@{/doctor/dashboard}">Dashboard</a>
+        <a th:href="@{/doctor/my-appointments}">My Appointments</a>
+        <a th:href="@{/doctor/profile}">Profile</a>
+        <a th:href="@{/logout}">Logout</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <section class="card" th:if="${patient} != null">
+        <p><strong>ID:</strong> <span th:text="${patient.id}"></span></p>
+        <p><strong>Name:</strong> <span th:text="${patient.name}"></span></p>
+        <p><strong>Age:</strong> <span th:text="${patient.age}"></span></p>
+        <p><strong>Contact:</strong> <span th:text="${patient.contact}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${patient.email}"></span></p>
+      </section>
+      <section class="card" th:if="${patient} == null">
+        <p>Patient not found.</p>
+      </section>
+    </div>
+  </main>
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

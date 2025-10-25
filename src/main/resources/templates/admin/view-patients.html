@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>View Patients</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Patients</h1>
+      <nav>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/view-doctors}">Doctors</a>
+        <a th:href="@{/admin/view-patients}">Patients</a>
+        <a th:href="@{/admin/view-appointments}">Appointments</a>
+        <a th:href="@{/admin/add-doctor}">Add Doctor</a>
+        <a th:href="@{/logout}">Logout</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Contact</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="p : ${patients}">
+              <td th:text="${p.id}"></td>
+              <td th:text="${p.name}"></td>
+              <td th:text="${p.age}"></td>
+              <td th:text="${p.contact}"></td>
+              <td th:text="${p.email}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Appointment</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Request Appointment</h1>
+      <nav>
+        <a th:href="@{/patient/dashboard}">Dashboard</a> <span class="sep">·</span>
+        <a th:href="@{/patient/book-appointment}">Request Appointment</a> <span class="sep">·</span>
+        <a th:href="@{/patient/my-appointments}">My Appointments</a> <span class="sep">·</span>
+        <a th:href="@{/logout}">Logout</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <section class="card" style="max-width:720px;">
+        <form th:action="@{/patient/book-appointment}" method="post">
+          <label>Doctor
+            <select name="doctorId" required>
+              <option value="" disabled selected>Select a doctor</option>
+              <option th:each="d : ${doctors}" th:value="${d.id}" th:text="${d.name + ' - ' + d.specialization}"></option>
+            </select>
+          </label>
+          <div class="grid grid-2">
+            <label>Date
+              <input type="date" name="date" required />
+            </label>
+            <label>Time
+              <input type="time" name="time" required />
+            </label>
+          </div>
+          <label>Reason for Booking
+            <textarea name="reason" rows="3" placeholder="Describe your symptoms or reason for this appointment" ></textarea>
+          </label>
+          <div class="row">
+            <button type="submit" class="btn">Request Appointment</button>
+            <a class="btn btn-secondary" th:href="@{/patient/my-appointments}">Cancel</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <nav>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/view-doctors}">Doctors</a>
+        <a th:href="@{/admin/view-patients}">Patients</a>
+        <a th:href="@{/admin/view-appointments}">Appointments</a>
+        <a th:href="@{/admin/add-doctor}">Add Doctor</a>
+        <a th:href="@{/logout}">Logout</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <div class="stats">
+        <div class="stat">
+          <h3>Total Doctors</h3>
+          <div class="value" th:text="${doctorCount}">0</div>
+        </div>
+        <div class="stat">
+          <h3>Total Patients</h3>
+          <div class="value" th:text="${patientCount}">0</div>
+        </div>
+        <div class="stat">
+          <h3>Total Appointments</h3>
+          <div class="value" th:text="${appointmentCount}">0</div>
+        </div>
+      </div>
+
+      <section class="card" style="margin-top:16px;">
+        <h2 style="margin-top:0;">Quick Actions</h2>
+        <div class="row">
+          <a class="btn" th:href="@{/admin/add-doctor}">Add Doctor</a>
+          <a class="btn btn-secondary" th:href="@{/admin/view-appointments}">View Appointments</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

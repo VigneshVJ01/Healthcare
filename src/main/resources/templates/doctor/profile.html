@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor Profile</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Doctor Profile</h1>
+      <nav>
+        <a th:href="@{/doctor/dashboard}">Dashboard</a>
+        <a th:href="@{/doctor/my-appointments}">My Appointments</a>
+        <a th:href="@{/doctor/profile}">Profile</a>
+        <a th:href="@{/logout}">Logout</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <section class="card" style="max-width:720px;">
+        <p>Profile editing coming soon.</p>
+        <form>
+          <label>Name <input type="text" name="name" placeholder="Your name" /></label>
+          <label>Specialization <input type="text" name="specialization" /></label>
+          <label>Email <input type="email" name="email" /></label>
+          <button type="button" class="btn" onclick="alert('Not implemented yet')">Save</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

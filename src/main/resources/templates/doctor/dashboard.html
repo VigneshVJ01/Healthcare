@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Doctor Dashboard</h1>
+      <nav>
+        <a th:href="@{/doctor/dashboard}">Dashboard</a>
+        <a th:href="@{/doctor/my-appointments}">My Appointments <span th:if="${requestCount} > 0" class="sep">(</span><span th:if="${requestCount} > 0" th:text="${requestCount}">0</span><span th:if="${requestCount} > 0" class="sep">)</span></a>
+        <a th:href="@{/doctor/profile}">Profile</a>
+        <a th:href="@{/logout}">Logout</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <section class="card">
+        <p>Welcome, Doctor.</p>
+      </section>
+      <section class="card" th:if="${nextAppointment} != null" style="margin-top:16px;">
+        <h2 style="margin-top:0;">Next Appointment</h2>
+        <p><strong>Patient:</strong> <span th:text="${nextAppointment.patient.name}"></span></p>
+        <p><strong>Date/Time:</strong> <span th:text="${#temporals.format(nextAppointment.dateTime, 'yyyy-MM-dd HH:mm')}"></span></p>
+        <p><strong>Reason:</strong> <span th:text="${nextAppointment.reason}"></span></p>
+      </section>
+    </div>
+  </main>
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
