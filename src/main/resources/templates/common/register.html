@@ -2,25 +2,26 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>Register</title>
+  <title>MediConnect • Register</title>
   <link rel="stylesheet" th:href="@{/css/style.css}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfQ+MsqH2BEmp6k9lT9+FHB6CkS/bR5E2w5x2GfZqG4QCbczf+ClUqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body class="page-auth-register">
   <header>
     <div class="container">
-      <div class="brand"><h1>Healthcare Management</h1></div>
+      <div class="brand"><h1>MediConnect</h1></div>
       <nav>
-        <a th:href="@{/}">Home</a>
-        <a th:href="@{/login}">Login</a>
+        <a th:href="@{/}"><i class="fa-solid fa-house"></i> Home</a>
+        <a th:href="@{/login}"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
       </nav>
     </div>
   </header>
   <main>
     <div class="page">
       <section class="card" style="max-width:640px; margin:0 auto;">
-        <h2>Patient Registration</h2>
+        <h2><i class="fa-solid fa-user-plus"></i> Patient Registration</h2>
         <p class="muted">Create your account to book and manage appointments.</p>
         <div class="space"></div>
         <form th:action="@{/register}" method="post">
@@ -42,8 +43,8 @@
             <input type="password" id="password" name="password" placeholder="Create a strong password" required />
           </label>
           <div class="row">
-            <button type="submit" class="btn">Register</button>
-            <a class="btn btn-secondary" th:href="@{/login}">Back to Login</a>
+            <button type="submit" class="btn"><i class="fa-solid fa-check"></i> Register</button>
+            <a class="btn btn-secondary" th:href="@{/login}"><i class="fa-solid fa-arrow-left"></i> Back to Login</a>
           </div>
         </form>
       </section>

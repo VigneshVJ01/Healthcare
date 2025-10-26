@@ -9,36 +9,44 @@
 <body>
   <header>
     <div class="container">
-      <h1>Add Doctor</h1>
-      <nav>
-        <a th:href="@{/admin/dashboard}">Dashboard</a>
-        <a th:href="@{/admin/view-doctors}">Doctors</a>
-        <a th:href="@{/admin/view-patients}">Patients</a>
-        <a th:href="@{/admin/view-appointments}">Appointments</a>
-        <a th:href="@{/admin/add-doctor}">Add Doctor</a>
-        <a th:href="@{/logout}">Logout</a>
-      </nav>
+      <div class="brand"><h1>MediConnect</h1></div>
     </div>
   </header>
   <main>
-    <div class="page">
-      <div th:if="${error}" id="errorBanner" class="card" style="background:#fee2e2;border-color:#fecaca;color:#7f1d1d;margin-bottom:12px;">
-        <strong th:text="${error}">Error</strong>
-      </div>
-      <section class="card" style="max-width:720px;">
-        <form method="post" th:action="@{/admin/add-doctor}">
-          <label>Name <input type="text" name="name" required></label>
-          <label>Specialization <input type="text" name="specialization" required></label>
-          <label>Email <input type="email" name="email" required></label>
-          <label>Password <input type="password" name="password" required></label>
-          <label>Availability
-            <select name="available">
-              <option value="true" selected>Available</option>
-              <option value="false">Not Available</option>
-            </select>
-          </label>
-          <button type="submit" class="btn">Save</button>
-        </form>
+    <div class="app">
+      <aside class="sidebar">
+        <h3>Admin</h3>
+        <a th:href="@{/admin/dashboard}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a th:href="@{/admin/view-doctors}"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
+        <a th:href="@{/admin/view-patients}"><i class="fa-solid fa-hospital-user"></i> Patients</a>
+        <a th:href="@{/admin/view-appointments}"><i class="fa-solid fa-calendar-days"></i> Appointments</a>
+        <a class="active" th:href="@{/admin/add-doctor}"><i class="fa-solid fa-user-plus"></i> Add Doctor</a>
+        <a th:href="@{/logout}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </aside>
+      <section class="content">
+        <div class="page">
+          <div class="card" style="margin-bottom:12px;">
+            <h2 style="margin:0 0 8px 0;"><i class="fa-solid fa-user-plus"></i> Add Doctor</h2>
+          </div>
+          <div th:if="${error}" id="errorBanner" class="card" style="background:#fee2e2;border-color:#fecaca;color:#7f1d1d;margin-bottom:12px;">
+            <strong th:text="${error}">Error</strong>
+          </div>
+          <section class="card" style="max-width:720px;">
+            <form method="post" th:action="@{/admin/add-doctor}">
+              <label>Name <input type="text" name="name" required></label>
+              <label>Specialization <input type="text" name="specialization" required></label>
+              <label>Email <input type="email" name="email" required></label>
+              <label>Password <input type="password" name="password" required></label>
+              <label>Availability
+                <select name="available">
+                  <option value="true" selected>Available</option>
+                  <option value="false">Not Available</option>
+                </select>
+              </label>
+              <button type="submit" class="btn">Save</button>
+            </form>
+          </section>
+        </div>
       </section>
     </div>
   </main>

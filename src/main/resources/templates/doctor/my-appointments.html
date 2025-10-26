@@ -2,93 +2,103 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8" />
-  <title>My Appointments</title>
+  <title>MediConnect • My Appointments</title>
   <link rel="stylesheet" th:href="@{/css/style.css}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfQ+MsqH2BEmp6k9lT9+FHB6CkS/bR5E2w5x2GfZqG4QCbczf+ClUqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
   <header>
     <div class="container">
-      <h1>My Appointments</h1>
-      <nav>
-        <a th:href="@{/doctor/dashboard}">Dashboard</a>
-        <a th:href="@{/doctor/my-appointments}">My Appointments</a>
-        <a th:href="@{/doctor/profile}">Profile</a>
-        <a th:href="@{/logout}">Logout</a>
-      </nav>
+      <div class="brand"><h1>MediConnect</h1></div>
     </div>
   </header>
   <main>
-    <div class="page">
-      <div th:if="${notice}" class="toast" th:text="${notice}"></div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Patient</th>
-              <th>Reason</th>
-              <th>Date/Time</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr th:each="a : ${appointments}">
-              <td th:text="${a.id}"></td>
-              <td>
-                <span th:text="${a.patient.name}"></span>
-                <a th:href="@{'/doctor/patient-details/' + ${a.patient.id}}">View</a>
-              </td>
-              <td th:text="${a.reason}"></td>
-              <td th:text="${#temporals.format(a.dateTime, 'yyyy-MM-dd HH:mm')}"></td>
-              <td>
-                <span th:class="${'badge ' + (a.status == 'REQUESTED' ? 'requested' : (a.status == 'ACCEPTED' ? 'accepted' : (a.status == 'BOOKED' ? 'booked' : 'rejected')))}"
-                      th:text="${a.status}"></span>
-              </td>
-              <td>
-                <div class="row" th:if="${a.status == 'REQUESTED'}">
-                  <form th:action="@{'/doctor/appointments/' + ${a.id} + '/accept'}" method="post">
-                    <button type="submit" class="btn">Accept</button>
-                  </form>
-                  <form th:action="@{'/doctor/appointments/' + ${a.id} + '/reject'}" method="post">
-                    <button type="submit" class="btn btn-secondary">Reject</button>
-                  </form>
-                </div>
-                <div class="row" th:if="${a.status != 'REQUESTED'}">
-                  <button type="button" class="btn" th:onclick="'openPrescription(' + ${a.id} + ')'">Send Prescription</button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <dialog id="prescDialog" style="border:none;border-radius:10px;max-width:560px;width:100%;padding:0;">
-        <form id="prescForm" method="post" style="padding:16px;">
-          <h3 style="margin-top:0;">Send Prescription</h3>
-          <input type="hidden" id="prescApptId" />
-          <label>Prescription
-            <textarea id="prescText" name="prescription" rows="6" placeholder="Type prescription here..." required></textarea>
-          </label>
-          <div class="row" style="margin-top:10px;">
-            <button type="submit" class="btn">Send</button>
-            <button type="button" class="btn btn-secondary" onclick="closePresc()">Cancel</button>
+    <div class="app">
+      <aside class="sidebar">
+        <h3>Doctor</h3>
+        <a th:href="@{/doctor/dashboard}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a class="active" th:href="@{/doctor/my-appointments}"><i class="fa-solid fa-calendar-check"></i> My Appointments</a>
+        <a th:href="@{/doctor/profile}"><i class="fa-solid fa-user"></i> Profile</a>
+        <a th:href="@{/logout}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </aside>
+      <section class="content">
+        <div class="page">
+          <div th:if="${notice}" class="toast" th:text="${notice}"></div>
+          <div class="card" style="margin-bottom:12px;">
+            <h2 style="margin:0 0 8px 0;"><i class="fa-solid fa-calendar"></i> My Appointments</h2>
+            <p class="muted">Manage appointment requests and send prescriptions.</p>
           </div>
-        </form>
-      </dialog>
-      <script>
-        function openPrescription(id){
-          var dlg = document.getElementById('prescDialog');
-          var form = document.getElementById('prescForm');
-          document.getElementById('prescApptId').value = id;
-          form.setAttribute('action', '/doctor/appointments/' + id + '/prescription');
-          if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute('open',''); }
-        }
-        function closePresc(){
-          var dlg = document.getElementById('prescDialog');
-          if (dlg.close) { dlg.close(); } else { dlg.removeAttribute('open'); }
-        }
-      </script>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Patient</th>
+                  <th>Reason</th>
+                  <th>Date/Time</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="a : ${appointments}">
+                  <td th:text="${a.id}"></td>
+                  <td>
+                    <span th:text="${a.patient.name}"></span>
+                    <a th:href="@{'/doctor/patient-details/' + ${a.patient.id}}"><i class="fa-solid fa-eye"></i> View</a>
+                  </td>
+                  <td th:text="${#strings.isEmpty(a.reason) ? 'N/A' : a.reason}"></td>
+                  <td th:text="${#temporals.format(a.dateTime, 'yyyy-MM-dd HH:mm')}"></td>
+                  <td>
+                    <span th:class="${'badge ' + (a.status == 'REQUESTED' ? 'requested' : (a.status == 'ACCEPTED' ? 'accepted' : (a.status == 'BOOKED' ? 'booked' : 'rejected')))}"
+                          th:text="${a.status}"></span>
+                  </td>
+                  <td>
+                    <div class="row" th:if="${a.status == 'REQUESTED'}">
+                      <form th:action="@{'/doctor/appointments/' + ${a.id} + '/accept'}" method="post">
+                        <button type="submit" class="btn"><i class="fa-solid fa-check"></i> Accept</button>
+                      </form>
+                      <form th:action="@{'/doctor/appointments/' + ${a.id} + '/reject'}" method="post">
+                        <button type="submit" class="btn btn-secondary"><i class="fa-solid fa-xmark"></i> Reject</button>
+                      </form>
+                    </div>
+                    <div class="row" th:if="${a.status != 'REQUESTED'}">
+                      <button type="button" class="btn" th:onclick="'openPrescription(' + ${a.id} + ')'"><i class="fa-solid fa-paper-plane"></i> Send Prescription</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <dialog id="prescDialog" style="border:none;border-radius:10px;max-width:560px;width:100%;padding:0;">
+            <form id="prescForm" method="post" style="padding:16px;">
+              <h3 style="margin-top:0;">Send Prescription</h3>
+              <input type="hidden" id="prescApptId" />
+              <label>Prescription
+                <textarea id="prescText" name="prescription" rows="6" placeholder="Type prescription here..." required></textarea>
+              </label>
+              <div class="row" style="margin-top:10px;">
+                <button type="submit" class="btn"><i class="fa-solid fa-paper-plane"></i> Send</button>
+                <button type="button" class="btn btn-secondary" onclick="closePresc()">Cancel</button>
+              </div>
+            </form>
+          </dialog>
+          <script>
+            function openPrescription(id){
+              var dlg = document.getElementById('prescDialog');
+              var form = document.getElementById('prescForm');
+              document.getElementById('prescApptId').value = id;
+              form.setAttribute('action', '/doctor/appointments/' + id + '/prescription');
+              if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute('open',''); }
+            }
+            function closePresc(){
+              var dlg = document.getElementById('prescDialog');
+              if (dlg.close) { dlg.close(); } else { dlg.removeAttribute('open'); }
+            }
+          </script>
+        </div>
+      </section>
     </div>
   </main>
   <script th:src="@{/js/script.js}"></script>

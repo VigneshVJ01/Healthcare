@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="UTF-8">
-<title>Login</title>
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="stylesheet" th:href="@{/css/style.css}" />
+  <meta charset="UTF-8">
+  <title>MediConnect • Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfQ+MsqH2BEmp6k9lT9+FHB6CkS/bR5E2w5x2GfZqG4QCbczf+ClUqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body class="page-auth-login">
   <header>
     <div class="container">
-      <div class="brand"><h1>Healthcare Management</h1></div>
+      <div class="brand"><h1>MediConnect</h1></div>
       <nav>
-        <a th:href="@{/}">Home</a>
-        <a th:href="@{/register}">Register</a>
+        <a th:href="@{/}"><i class="fa-solid fa-house"></i> Home</a>
+        <a th:href="@{/register}"><i class="fa-solid fa-user-plus"></i> Register</a>
       </nav>
     </div>
   </header>
   <main>
     <div class="page">
       <section class="card" style="max-width:560px; margin:0 auto;">
-        <h2>Login</h2>
+        <h2><i class="fa-solid fa-right-to-bracket"></i> Login</h2>
         <p class="muted">Sign in with your email and password.</p>
         <div class="space"></div>
         <form th:action="@{/login}" method="post">
@@ -30,8 +31,8 @@
             <input type="password" id="password" name="password" placeholder="Your password" required />
           </label>
           <div class="row">
-            <button type="submit" class="btn">Login</button>
-            <a class="btn btn-secondary" th:href="@{/register}">Register as Patient</a>
+            <button type="submit" class="btn"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</button>
+            <a class="btn btn-secondary" th:href="@{/register}"><i class="fa-solid fa-id-card"></i> Register as Patient</a>
           </div>
         </form>
       </section>

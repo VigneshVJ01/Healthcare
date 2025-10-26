@@ -63,7 +63,7 @@ public class DoctorController {
         var subject = "Appointment Scheduled";
         var body = "Dear " + p.getName() + ",\n\nYour appointment has been scheduled.\nDate/Time: " + updated.getDateTime() +
                 "\nDoctor: " + doctor.getName() +
-                "\n\nPlease be on time.\n\nRegards,\nHealthcare Management";
+                "\n\nPlease be on time.\n\nRegards,\nMediConnect";
         mailService.send(p.getEmail(), subject, body);
         ra.addFlashAttribute("notice", "Accepted and email sent to " + p.getEmail());
         return "redirect:/doctor/my-appointments";
@@ -75,7 +75,7 @@ public class DoctorController {
         var updated = appointmentService.reject(id, doctor.getId());
         var p = updated.getPatient();
         var subject = "Appointment Rejected";
-        var body = "Dear " + p.getName() + ",\n\nYour appointment request has been rejected. Please try again later.\n\nRegards,\nHealthcare Management";
+        var body = "Dear " + p.getName() + ",\n\nYour appointment request has been rejected. Please try again later.\n\nRegards,\nMediConnect";
         mailService.send(p.getEmail(), subject, body);
         ra.addFlashAttribute("notice", "Rejected and email sent to " + p.getEmail());
         return "redirect:/doctor/my-appointments";
@@ -106,7 +106,22 @@ public class DoctorController {
     }
 
     @GetMapping("/doctor/profile")
-    public String profile() {
+    public String profile(Authentication auth, Model model) {
+        var doctor = doctorService.findByEmail(auth.getName()).orElse(null);
+        model.addAttribute("doctor", doctor);
         return "doctor/profile";
+    }
+
+    @PostMapping("/doctor/profile")
+    public String updateProfile(@RequestParam String name,
+                                @RequestParam String specialization,
+                                @RequestParam String email,
+                                @RequestParam(required = false, name = "password") String newPassword,
+                                Authentication auth,
+                                RedirectAttributes ra) {
+        var current = doctorService.findByEmail(auth.getName()).orElseThrow();
+        doctorService.updateDoctor(current.getId(), name, specialization, email, newPassword, current.isAvailable());
+        ra.addFlashAttribute("notice", "Profile updated successfully");
+        return "redirect:/doctor/profile";
     }
 }

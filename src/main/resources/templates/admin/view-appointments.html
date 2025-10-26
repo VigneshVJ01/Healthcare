@@ -2,26 +2,33 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8" />
-  <title>View Appointments</title>
+  <title>MediConnect • Appointments</title>
   <link rel="stylesheet" th:href="@{/css/style.css}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfQ+MsqH2BEmp6k9lT9+FHB6CkS/bR5E2w5x2GfZqG4QCbczf+ClUqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
   <header>
     <div class="container">
-      <h1>Appointments</h1>
-      <nav>
-        <a th:href="@{/admin/dashboard}">Dashboard</a>
-        <a th:href="@{/admin/view-doctors}">Doctors</a>
-        <a th:href="@{/admin/view-patients}">Patients</a>
-        <a th:href="@{/admin/view-appointments}">Appointments</a>
-        <a th:href="@{/admin/add-doctor}">Add Doctor</a>
-        <a th:href="@{/logout}">Logout</a>
-      </nav>
+      <div class="brand"><h1>MediConnect</h1></div>
     </div>
   </header>
   <main>
-    <div class="page">
+    <div class="app">
+      <aside class="sidebar">
+        <h3>Admin</h3>
+        <a th:href="@{/admin/dashboard}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a th:href="@{/admin/view-doctors}"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
+        <a th:href="@{/admin/view-patients}"><i class="fa-solid fa-hospital-user"></i> Patients</a>
+        <a class="active" th:href="@{/admin/view-appointments}"><i class="fa-solid fa-calendar-days"></i> Appointments</a>
+        <a th:href="@{/admin/add-doctor}"><i class="fa-solid fa-user-plus"></i> Add Doctor</a>
+        <a th:href="@{/logout}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </aside>
+      <section class="content">
+        <div class="page">
+          <div class="card" style="margin-bottom:12px;">
+            <h2 style="margin:0 0 8px 0;"><i class="fa-solid fa-calendar-days"></i> Appointments</h2>
+          </div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -44,6 +51,8 @@
           </tbody>
         </table>
       </div>
+        </div>
+      </section>
     </div>
   </main>
   <script th:src="@{/js/script.js}"></script>

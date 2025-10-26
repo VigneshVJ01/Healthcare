@@ -41,10 +41,12 @@ public class PatientController {
     public String handleBookAppointment(Authentication auth,
                                         @RequestParam Long doctorId,
                                         @RequestParam String date,
-                                        @RequestParam String time) {
+                                        @RequestParam String time,
+                                        @RequestParam(required = false) String reason) {
         var patient = patientService.findByEmail(auth.getName()).orElseThrow();
         java.time.LocalDateTime dt = java.time.LocalDateTime.parse(date + "T" + time);
-        appointmentService.request(patient.getId(), doctorId, dt, null);
+        String normalizedReason = (reason == null || reason.isBlank()) ? null : reason;
+        appointmentService.request(patient.getId(), doctorId, dt, normalizedReason);
         return "redirect:/patient/my-appointments";
     }
 
@@ -55,8 +57,4 @@ public class PatientController {
         return "patient/my-appointments";
     }
 
-    @GetMapping("/patient/profile")
-    public String profile() {
-        return "patient/profile";
-    }
 }

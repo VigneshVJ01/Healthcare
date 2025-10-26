@@ -2,18 +2,19 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-<title>Healthcare Home</title>
+<title>MediConnect • Home</title>
 <link rel="stylesheet" th:href="@{/css/style.css}" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfQ+MsqH2BEmp6k9lT9+FHB6CkS/bR5E2w5x2GfZqG4QCbczf+ClUqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 <header>
   <div class="container">
     <div class="brand">
-      <h1>Healthcare Management</h1>
+      <h1>MediConnect</h1>
     </div>
     <nav>
-      <a th:href="@{/login}">Login</a>
-      <a th:href="@{/register}">Register</a>
+      <a th:href="@{/login}"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+      <a th:href="@{/register}"><i class="fa-solid fa-user-plus"></i> Register</a>
     </nav>
   </div>
 </header>
@@ -21,25 +22,25 @@
   <div class="page">
     <div class="grid grid-2">
       <section class="card">
-        <h2>Manage Appointments</h2>
+        <h2><i class="fa-solid fa-calendar-check"></i> Manage Appointments</h2>
         <p class="muted">Patients can book appointments, doctors can view schedules, and admins can oversee everything.</p>
         <div class="space"></div>
         <div class="row">
-          <a class="btn" th:href="@{/login}">Get Started</a>
-          <a class="btn btn-secondary" th:href="@{/register}">Register as Patient</a>
+          <a class="btn" th:href="@{/login}"><i class="fa-solid fa-rocket"></i> Get Started</a>
+          <a class="btn btn-secondary" th:href="@{/register}"><i class="fa-solid fa-id-card"></i> Register as Patient</a>
         </div>
       </section>
       <section class="card">
-        <h2>Secure & Responsive</h2>
+        <h2><i class="fa-solid fa-shield-heart"></i> Secure & Responsive</h2>
         <p class="muted">Role‑based access (Admin, Doctor, Patient) with a mobile‑friendly, Bootstrap‑free UI.</p>
         <div class="space"></div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Role</th><th>Capabilities</th></tr></thead>
             <tbody>
-              <tr><td>Admin</td><td>Add doctors, view patients & appointments</td></tr>
-              <tr><td>Doctor</td><td>See my appointments, view patient details</td></tr>
-              <tr><td>Patient</td><td>Book appointments, manage my bookings</td></tr>
+              <tr><td><i class="fa-solid fa-user-gear"></i> Admin</td><td>Add doctors, view patients & appointments</td></tr>
+              <tr><td><i class="fa-solid fa-user-doctor"></i> Doctor</td><td>See my appointments, view patient details</td></tr>
+              <tr><td><i class="fa-solid fa-hospital-user"></i> Patient</td><td>Book appointments, manage my bookings</td></tr>
             </tbody>
           </table>
         </div>

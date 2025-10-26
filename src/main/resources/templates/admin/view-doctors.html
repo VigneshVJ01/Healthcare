@@ -2,62 +2,70 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8" />
-  <title>View Doctors</title>
+  <title>MediConnect • Doctors</title>
   <link rel="stylesheet" th:href="@{/css/style.css}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfQ+MsqH2BEmp6k9lT9+FHB6CkS/bR5E2w5x2GfZqG4QCbczf+ClUqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
   <header>
     <div class="container">
-      <h1>Doctors</h1>
-      <nav>
-        <a th:href="@{/admin/dashboard}">Dashboard</a>
-        <a th:href="@{/admin/view-doctors}">Doctors</a>
-        <a th:href="@{/admin/view-patients}">Patients</a>
-        <a th:href="@{/admin/view-appointments}">Appointments</a>
-        <a th:href="@{/admin/add-doctor}">Add Doctor</a>
-        <a th:href="@{/logout}">Logout</a>
-      </nav>
+      <div class="brand"><h1>MediConnect</h1></div>
     </div>
   </header>
   <main>
-    <div class="page">
-      <div th:if="${error}" class="card" style="background:#fee2e2;border-color:#fecaca;color:#7f1d1d;margin-bottom:12px;">
-        <strong th:text="${error}">Error</strong>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Specialization</th>
-              <th>Email</th>
-              <th>Availability</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr th:each="d : ${doctors}">
-              <td th:text="${d.id}"></td>
-              <td th:text="${d.name}"></td>
-              <td th:text="${d.specialization}"></td>
-              <td th:text="${d.email}"></td>
-              <td>
-                <span th:text="${d.available} ? 'Available' : 'Not Available'"></span>
-              </td>
-              <td>
-                <div class="row">
-                  <button type="button" class="btn" th:attr="data-id=${d.id},data-name=${d.name},data-spec=${d.specialization},data-email=${d.email},data-available=${d.available}" onclick="openDoctorEdit(this)">Edit</button>
-                  <form th:action="@{'/admin/doctors/' + ${d.id} + '/delete'}" method="post" onsubmit="return confirm('Delete this doctor?');">
-                    <button type="submit" class="btn btn-secondary">Delete</button>
-                  </form>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <div class="app">
+      <aside class="sidebar">
+        <h3>Admin</h3>
+        <a th:href="@{/admin/dashboard}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a class="active" th:href="@{/admin/view-doctors}"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
+        <a th:href="@{/admin/view-patients}"><i class="fa-solid fa-hospital-user"></i> Patients</a>
+        <a th:href="@{/admin/view-appointments}"><i class="fa-solid fa-calendar-days"></i> Appointments</a>
+        <a th:href="@{/admin/add-doctor}"><i class="fa-solid fa-user-plus"></i> Add Doctor</a>
+        <a th:href="@{/logout}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </aside>
+      <section class="content">
+        <div class="page">
+          <div class="card" style="margin-bottom:12px;">
+            <h2 style="margin:0 0 8px 0;"><i class="fa-solid fa-user-doctor"></i> Doctors</h2>
+            <p class="muted">Manage registered doctors.</p>
+          </div>
+          <div th:if="${error}" class="card" style="background:#fee2e2;border-color:#fecaca;color:#7f1d1d;margin-bottom:12px;">
+            <strong th:text="${error}">Error</strong>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Specialization</th>
+                  <th>Email</th>
+                  <th>Availability</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="d : ${doctors}">
+                  <td th:text="${d.id}"></td>
+                  <td th:text="${d.name}"></td>
+                  <td th:text="${d.specialization}"></td>
+                  <td th:text="${d.email}"></td>
+                  <td>
+                    <span th:text="${d.available} ? 'Available' : 'Not Available'"></span>
+                  </td>
+                  <td>
+                    <div class="row">
+                      <button type="button" class="btn" th:attr="data-id=${d.id},data-name=${d.name},data-spec=${d.specialization},data-email=${d.email},data-available=${d.available}" onclick="openDoctorEdit(this)"><i class="fa-solid fa-pen"></i> Edit</button>
+                      <form th:action="@{'/admin/doctors/' + ${d.id} + '/delete'}" method="post" onsubmit="return confirm('Delete this doctor?');">
+                        <button type="submit" class="btn btn-secondary"><i class="fa-solid fa-trash"></i> Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
       <!-- Edit Modal -->
       <dialog id="editDoctorDialog" style="border:none;border-radius:10px;max-width:520px;width:100%;padding:0;">
@@ -83,8 +91,8 @@
             <input type="password" id="editPassword" name="password" placeholder="Leave blank to keep current" />
           </label>
           <div class="row" style="margin-top:10px;">
-            <button type="submit" class="btn">Save</button>
-            <button type="button" class="btn btn-secondary" onclick="closeDoctorEdit()">Cancel</button>
+            <button type="submit" class="btn"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+            <button type="button" class="btn btn-secondary" onclick="closeDoctorEdit()"><i class="fa-solid fa-xmark"></i> Cancel</button>
           </div>
         </form>
       </dialog>
@@ -108,6 +116,8 @@
           if (dlg.close) { dlg.close(); } else { dlg.removeAttribute('open'); }
         }
       </script>
+        </div>
+      </section>
     </div>
   </main>
   <script th:src="@{/js/script.js}"></script>

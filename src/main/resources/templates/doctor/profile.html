@@ -2,32 +2,53 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8" />
-  <title>Doctor Profile</title>
+  <title>MediConnect • Doctor Profile</title>
   <link rel="stylesheet" th:href="@{/css/style.css}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfQ+MsqH2BEmp6k9lT9+FHB6CkS/bR5E2w5x2GfZqG4QCbczf+ClUqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
   <header>
     <div class="container">
-      <h1>Doctor Profile</h1>
-      <nav>
-        <a th:href="@{/doctor/dashboard}">Dashboard</a>
-        <a th:href="@{/doctor/my-appointments}">My Appointments</a>
-        <a th:href="@{/doctor/profile}">Profile</a>
-        <a th:href="@{/logout}">Logout</a>
-      </nav>
+      <div class="brand"><h1>MediConnect</h1></div>
     </div>
   </header>
   <main>
-    <div class="page">
-      <section class="card" style="max-width:720px;">
-        <p>Profile editing coming soon.</p>
-        <form>
-          <label>Name <input type="text" name="name" placeholder="Your name" /></label>
-          <label>Specialization <input type="text" name="specialization" /></label>
-          <label>Email <input type="email" name="email" /></label>
-          <button type="button" class="btn" onclick="alert('Not implemented yet')">Save</button>
-        </form>
+    <div class="app">
+      <aside class="sidebar">
+        <h3>Doctor</h3>
+        <a th:href="@{/doctor/dashboard}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a th:href="@{/doctor/my-appointments}"><i class="fa-solid fa-calendar-check"></i> My Appointments</a>
+        <a class="active" th:href="@{/doctor/profile}"><i class="fa-solid fa-user"></i> Profile</a>
+        <a th:href="@{/logout}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </aside>
+      <section class="content">
+        <div class="page">
+          <div th:if="${notice}" class="toast" th:text="${notice}"></div>
+          <div class="card" style="margin-bottom:12px;">
+            <h2 style="margin:0 0 8px 0;"><i class="fa-solid fa-user"></i> Doctor Profile</h2>
+            <p class="muted">Manage your profile information.</p>
+          </div>
+          <section class="card" style="max-width:720px;">
+            <form th:action="@{/doctor/profile}" method="post">
+              <label>Name
+                <input type="text" name="name" placeholder="Your name" th:value="${doctor != null} ? ${doctor.name} : ''" required />
+              </label>
+              <label>Specialization
+                <input type="text" name="specialization" th:value="${doctor != null} ? ${doctor.specialization} : ''" required />
+              </label>
+              <label>Email
+                <input type="email" name="email" th:value="${doctor != null} ? ${doctor.email} : ''" required />
+              </label>
+              <label>Change Password (optional)
+                <input type="password" name="password" placeholder="Enter new password to change" />
+              </label>
+              <div class="row" style="margin-top:10px;">
+                <button type="submit" class="btn"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+              </div>
+            </form>
+          </section>
+        </div>
       </section>
     </div>
   </main>
