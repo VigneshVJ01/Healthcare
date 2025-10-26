@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.healthcare.service.DoctorService;
 import com.healthcare.service.PatientService;
@@ -66,9 +67,16 @@ public class AdminController {
     public String handleAddDoctor(@RequestParam String name,
                                   @RequestParam String specialization,
                                   @RequestParam String email,
-                                  @RequestParam String password) {
-        doctorService.createDoctor(name, specialization, email, password);
-        return "redirect:/admin/view-doctors";
+                                  @RequestParam String password,
+                                  @RequestParam(defaultValue = "true") boolean available,
+                                  RedirectAttributes ra) {
+        try {
+            doctorService.createDoctor(name, specialization, email, password, available);
+            return "redirect:/admin/view-doctors";
+        } catch (IllegalArgumentException ex) {
+            ra.addFlashAttribute("error", ex.getMessage());
+            return "redirect:/admin/add-doctor";
+        }
     }
 
     @PostMapping("/admin/doctors/{id}/update")
@@ -76,9 +84,16 @@ public class AdminController {
                                @RequestParam String name,
                                @RequestParam String specialization,
                                @RequestParam String email,
-                               @RequestParam(required = false) String password) {
-        doctorService.updateDoctor(id, name, specialization, email, password);
-        return "redirect:/admin/view-doctors";
+                               @RequestParam(required = false) String password,
+                               @RequestParam(defaultValue = "true") boolean available,
+                               RedirectAttributes ra) {
+        try {
+            doctorService.updateDoctor(id, name, specialization, email, password, available);
+            return "redirect:/admin/view-doctors";
+        } catch (IllegalArgumentException ex) {
+            ra.addFlashAttribute("error", ex.getMessage());
+            return "redirect:/admin/view-doctors";
+        }
     }
 
     @PostMapping("/admin/doctors/{id}/delete")

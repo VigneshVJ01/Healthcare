@@ -11,17 +11,10 @@ import org.springframework.security.core.Authentication;
 public class PatientController {
 
     @GetMapping("/patient/dashboard")
-    public String dashboard(Authentication auth, Model model) {
-        var patient = patientService.findByEmail(auth.getName()).orElse(null);
-        if (patient != null) {
-            long requestCount = appointmentService.countRequestedByPatientId(patient.getId());
-            model.addAttribute("requestCount", requestCount);
-            var next = appointmentService.nextAcceptedForPatient(patient.getId());
-            next.ifPresent(a -> model.addAttribute("nextAppointment", a));
-            model.addAttribute("appointmentCount", appointmentService.listByPatientId(patient.getId()).size());
-        }
+    public String dashboard() {
         return "patient/dashboard";
     }
+    
 
     private final com.healthcare.service.PatientService patientService;
     private final com.healthcare.service.DoctorService doctorService;
@@ -34,10 +27,13 @@ public class PatientController {
         this.doctorService = doctorService;
         this.appointmentService = appointmentService;
     }
-
+    
     @GetMapping("/patient/book-appointment")
     public String bookAppointmentPage(Model model) {
-        model.addAttribute("doctors", doctorService.findAll());
+        var availableDoctors = doctorService.findAll().stream()
+                .filter(com.healthcare.model.Doctor::isAvailable)
+                .collect(java.util.stream.Collectors.toList());
+        model.addAttribute("doctors", availableDoctors);
         return "patient/book-appointment";
     }
 
@@ -45,11 +41,10 @@ public class PatientController {
     public String handleBookAppointment(Authentication auth,
                                         @RequestParam Long doctorId,
                                         @RequestParam String date,
-                                        @RequestParam String time,
-                                        @RequestParam(required = false) String reason) {
+                                        @RequestParam String time) {
         var patient = patientService.findByEmail(auth.getName()).orElseThrow();
         java.time.LocalDateTime dt = java.time.LocalDateTime.parse(date + "T" + time);
-        appointmentService.request(patient.getId(), doctorId, dt, reason);
+        appointmentService.request(patient.getId(), doctorId, dt, null);
         return "redirect:/patient/my-appointments";
     }
 

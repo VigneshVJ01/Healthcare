@@ -6,6 +6,7 @@ import com.healthcare.model.Role;
 import com.healthcare.repository.AdminRepository;
 import com.healthcare.repository.PatientRepository;
 import com.healthcare.repository.RoleRepository;
+import com.healthcare.repository.DoctorRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -18,15 +19,18 @@ public class AuthService {
     private final AdminRepository adminRepository;
     private final PatientRepository patientRepository;
     private final RoleRepository roleRepository;
+    private final DoctorRepository doctorRepository;
     private final PasswordEncoder passwordEncoder;
 
     public AuthService(AdminRepository adminRepository,
                        PatientRepository patientRepository,
                        RoleRepository roleRepository,
+                       DoctorRepository doctorRepository,
                        PasswordEncoder passwordEncoder) {
         this.adminRepository = adminRepository;
         this.patientRepository = patientRepository;
         this.roleRepository = roleRepository;
+        this.doctorRepository = doctorRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -54,9 +58,11 @@ public class AuthService {
     }
 
     public Patient registerPatient(String name, Integer age, String contact, String email, String rawPassword) {
+        // Prevent duplicate emails across Patients and Doctors
         var existing = patientRepository.findByEmail(email);
-        if (existing.isPresent()) {
-            return existing.get();
+        if (existing.isPresent()) return existing.get();
+        if (doctorRepository.findByEmail(email).isPresent()) {
+            throw new IllegalArgumentException("Email already in use by a doctor.");
         }
         Patient p = new Patient();
         p.setName(name);

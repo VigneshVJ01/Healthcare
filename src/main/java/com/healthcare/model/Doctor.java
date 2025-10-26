@@ -24,6 +24,9 @@ public class Doctor {
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
+    private boolean available = true;
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "doctor_roles",
             joinColumns = @JoinColumn(name = "doctor_id"),
@@ -40,6 +43,8 @@ public class Doctor {
     public void setEmail(String email) { this.email = email; }
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
+    public boolean isAvailable() { return available; }
+    public void setAvailable(boolean available) { this.available = available; }
     public Set<Role> getRoles() { return roles; }
     public void setRoles(Set<Role> roles) { this.roles = roles; }
 }

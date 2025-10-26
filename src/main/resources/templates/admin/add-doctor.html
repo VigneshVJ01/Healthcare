@@ -22,17 +22,32 @@
   </header>
   <main>
     <div class="page">
+      <div th:if="${error}" id="errorBanner" class="card" style="background:#fee2e2;border-color:#fecaca;color:#7f1d1d;margin-bottom:12px;">
+        <strong th:text="${error}">Error</strong>
+      </div>
       <section class="card" style="max-width:720px;">
         <form method="post" th:action="@{/admin/add-doctor}">
           <label>Name <input type="text" name="name" required></label>
           <label>Specialization <input type="text" name="specialization" required></label>
           <label>Email <input type="email" name="email" required></label>
           <label>Password <input type="password" name="password" required></label>
+          <label>Availability
+            <select name="available">
+              <option value="true" selected>Available</option>
+              <option value="false">Not Available</option>
+            </select>
+          </label>
           <button type="submit" class="btn">Save</button>
         </form>
       </section>
     </div>
   </main>
+  <script>
+    (function(){
+      var banner = document.getElementById('errorBanner');
+      if (banner) { alert(banner.textContent.trim()); }
+    })();
+  </script>
   <script th:src="@{/js/script.js}"></script>
 </body>
 </html>
